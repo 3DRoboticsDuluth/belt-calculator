@@ -1,5 +1,5 @@
-const CACHE = 'belt-calc-v4';
-const ASSETS = ['./', './index.html', './guide.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
+const CACHE = 'belt-calc-v7';
+const ASSETS = ['./', './index.html', './idler.js', './guide.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 const GUIDE_PATH = new URL('./guide.html', self.location.href).pathname;
 
 self.addEventListener('install', event => {
