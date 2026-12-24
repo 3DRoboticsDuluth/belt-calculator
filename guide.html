@@ -202,6 +202,46 @@
     </div>
   </section>
 
+  <section id="idler-guide">
+    <h2>Size an adjustable idler</h2>
+    <p>An idler takes up extra belt length while the two pulley centers stay fixed. In <strong>Nearby belt sizes</strong>, choose the belt you can source. That fills in <strong>Selected belt teeth</strong> in the idler section. You can also enter a tooth count directly.</p>
+    <h3>1. Find how much extra belt length to take up</h3>
+    <p>Multiply the selected belt tooth count by pitch, then subtract the nominal two-pulley path length. A belt shorter than that path needs a different belt or closer pulley centers.</p>
+    <div class="equation">
+      <math display="block"><mi>Δ</mi><mi>L</mi><mo>=</mo><msub><mi>N</mi><mtext>belt</mtext></msub><mi>p</mi><mo>−</mo><msub><mi>L</mi><mn>2</mn></msub></math>
+    </div>
+    <p>For two 20-tooth HTD 5M pulleys at 127.5 mm centers, the original path is 355 mm, or 71 teeth. If you can source a 72-tooth belt, its pitch length is 360 mm and the idler must add <strong>5 mm</strong> to the path.</p>
+    <h3>2. Find the idler position that fits the belt</h3>
+    <p>At zero travel the idler just touches the original straight span. Its location along that span is measured from pulley 1. Moving the idler perpendicular to the span replaces it with two tangent spans and a new arc around the idler. A smooth backside idler pushes the belt inward and bends it in the opposite direction from the drive pulleys. A toothed inside idler pushes outward. For a smooth roller, use its diameter plus twice the distance from the belt back to the pitch line.</p>
+    <figure>
+      <svg viewBox="0 0 440 192" role="img" aria-labelledby="idlerDiagramTitle">
+        <title id="idlerDiagramTitle">A backside idler moves down from first contact, bending the upper belt span. The lower span stays in place.</title>
+        <circle class="dim" cx="64" cy="120" r="39"/><circle class="dim" cx="376" cy="120" r="39"/>
+        <circle class="dim" cx="220" cy="61.4" r="19.6"/><circle class="shape" cx="220" cy="105" r="19.6"/>
+        <path class="dim" d="M64 81h312"/>
+        <path class="span" d="M75 82.6 214.5 123.8m11 0L365 82.6M64 159h312"/>
+        <path class="arc" d="M214.5 123.8a19.6 19.6 0 0 0 11 0M365 82.6A39 39 0 1 1 376 159M64 159A39 39 0 1 1 75 82.6"/>
+        <path class="shape" d="M220 61.4v43.6m-4-6 4 6 4-6"/>
+        <text x="220" y="31">First contact</text><text x="279" y="73">Travel</text>
+        <text x="64" y="181">Pulley 1</text><text x="376" y="181">Pulley 2</text>
+      </svg>
+      <figcaption>The dashed upper line is the original straight span. The solid belt path shows the idler after take-up.</figcaption>
+    </figure>
+    <p>At each trial travel <var>x</var>, the calculator adds the three tangent lengths <var>s</var> and the three pitch-circle arc lengths <var>rθ</var>, with angles in radians. It uses bisection to find the travel where that total equals the selected belt length.</p>
+    <div class="equation">
+      <math display="block">
+        <msub><mi>L</mi><mn>3</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo>
+        <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover>
+        <mo>[</mo><msub><mi>s</mi><mi>i</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo>
+        <msub><mi>r</mi><mi>i</mi></msub><msub><mi>θ</mi><mi>i</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo>
+        <mo>=</mo><msub><mi>N</mi><mtext>belt</mtext></msub><mi>p</mi>
+      </math>
+    </div>
+    <h3>3. Check travel, wrap, and engagement</h3>
+    <p>With a 16 mm pitch-line diameter backside idler halfway along the span and 25 mm of slot travel, the 72-tooth example needs <strong>17.71 mm</strong> of travel and leaves <strong>7.29 mm</strong> available. The calculator checks nominal clearance to both pulleys and the opposite span. If that clearance limits travel before the slot ends, it uses the smaller limit. It warns if the belt requires more travel than is available.</p>
+    <p>The new tangent points set the wrap on each pulley. Multiply each pulley’s tooth count by its wrap as a fraction of a full turn to estimate teeth in engagement. Both pulleys in this example have 196.37° of wrap and 10.91 teeth engaged. Check the belt manufacturer’s minimum idler diameter, engagement, and installation tension. Verify actual clearances for the belt, flanges, and bracket. The reported travel takes up nominal excess length, and the manufacturer’s tension specification determines preload.</p>
+  </section>
+
   <section>
     <h2>Checks before choosing a belt</h2>
     <dl>
